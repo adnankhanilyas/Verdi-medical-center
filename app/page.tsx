@@ -497,7 +497,7 @@ function ChatAssistant({ lang, rtl, displayFont }: { lang: 'en' | 'ar'; rtl: boo
         {nudge && !open && (
           <motion.button key="nudge" onClick={toggle} data-hover
             initial={{ opacity: 0, y: 8, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.9 }}
-            className="bg-white border border-[#E4DFD5] rounded-2xl px-4 py-2.5 text-sm text-[#23302B] max-w-[14rem] text-start"
+            className="hidden sm:block bg-white border border-[#E4DFD5] rounded-2xl px-4 py-2.5 text-sm text-[#23302B] max-w-[14rem] text-start"
             style={{ boxShadow: '0 8px 24px -8px rgba(35,48,43,0.3)' }}>
             {t.nudge}
           </motion.button>
@@ -935,7 +935,7 @@ export default function Home() {
 
       {/* ── HERO ── */}
       <section ref={heroRef} onMouseMove={onHeroMove}
-        className="relative min-h-screen flex items-end pb-20 md:pb-28 px-6 md:px-16 pt-24 overflow-hidden bg-[#1A2420]">
+        className="relative min-h-[78vh] md:min-h-screen flex items-end pb-24 md:pb-28 px-6 md:px-16 pt-24 overflow-hidden bg-[#1A2420]">
         {/* Video — desaturated + darkened so it sits inside the dark-green palette */}
         <video src="/videos/hero.mp4" autoPlay muted loop playsInline
           className="absolute inset-0 w-full h-full object-cover"
@@ -959,7 +959,7 @@ export default function Home() {
           <div>
             <div className="hero-rise flex items-center gap-3 mb-7" style={{ animationDelay: '0.15s' }}>
               <div className="w-7 h-px bg-[#B0894F]" />
-              <span className="text-[10px] md:text-xs font-semibold tracking-[0.06em] md:tracking-[0.16em] text-[#D4BC93] uppercase">{t.hero.eyebrow}</span>
+              <span className={`font-semibold text-[#D4BC93] uppercase ${rtl ? 'text-xs tracking-[0.04em]' : 'text-[10px] md:text-xs tracking-[0.06em] md:tracking-[0.16em]'}`}>{t.hero.eyebrow}</span>
             </div>
             {/* Headline — CSS reveal on wrapper, cursor parallax on the inner h1 */}
             <div className="hero-rise" style={{ animationDelay: '0.28s' }}>

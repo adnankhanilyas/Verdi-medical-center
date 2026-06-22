@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Native system cursor (custom cursor removed); show the hand on clickable controls */
+button:not(:disabled), [role="button"], summary, label[for] { cursor: pointer; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img, video { display: block; max-width: 100%; }
+
+/* Subtle gradient animation for section backgrounds */
+@keyframes gradShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+/* Text selection */
+::selection { background: rgba(91,122,107,.22); color: #23302B; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #F6F4EF; }
+::-webkit-scrollbar-thumb { background: #C3D2C9; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #5B7A6B; }
+
+/* Card lighting — lit from above: top highlight + layered contact/ambient shadow,
+   deepening on hover so the card visibly lifts toward the viewer. */
+.lift-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 2px 5px rgba(35,48,43,.08),
+    0 22px 46px -18px rgba(35,48,43,.34);
+  transition: box-shadow .35s ease, border-color .3s ease;
+}
+.lift-card:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 6px 14px rgba(35,48,43,.10),
+    0 36px 66px -18px rgba(35,48,43,.46);
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <ellipse cx="32" cy="29" rx="6.5" ry="17" fill="#4C6859" transform="rotate(-44 32 46)"/>
+  <ellipse cx="32" cy="29" rx="6.5" ry="17" fill="#4C6859" transform="rotate(44 32 46)"/>
+  <ellipse cx="32" cy="29" rx="6.5" ry="17" fill="#5B7A6B" transform="rotate(-22 32 46)"/>
+  <ellipse cx="32" cy="29" rx="6.5" ry="17" fill="#5B7A6B" transform="rotate(22 32 46)"/>
+  <ellipse cx="32" cy="29" rx="6.5" ry="17" fill="#6E9080" transform="rotate(0 32 46)"/>
+</svg>

@@ -959,7 +959,7 @@ export default function Home() {
           <div>
             <div className="hero-rise flex items-center gap-3 mb-7" style={{ animationDelay: '0.15s' }}>
               <div className="w-7 h-px bg-[#B0894F]" />
-              <span className="text-xs font-semibold tracking-[0.16em] text-[#D4BC93] uppercase">{t.hero.eyebrow}</span>
+              <span className="text-[10px] md:text-xs font-semibold tracking-[0.06em] md:tracking-[0.16em] text-[#D4BC93] uppercase">{t.hero.eyebrow}</span>
             </div>
             {/* Headline — CSS reveal on wrapper, cursor parallax on the inner h1 */}
             <div className="hero-rise" style={{ animationDelay: '0.28s' }}>

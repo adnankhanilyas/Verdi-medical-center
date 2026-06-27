@@ -1,0 +1,362 @@
+================================================================
+AL THEKA MEDICAL CENTER — PITCH PROTOTYPE
+Gemini Review Bundle · June 2026
+================================================================
+
+LIVE URL: https://altheka-medical-center.vercel.app
+GitHub:   https://github.com/adnankhanilyas/altheka-medical-center
+
+CONTEXT
+-------
+This is a pitch prototype website for Al Theka Medical Center, a luxury
+aesthetic and dermatology clinic in Al Wakrah, Doha, Qatar. It is part
+of Al Mahmoud Medical Group (8 clinics). The site was built as a
+prototype to demonstrate what a standalone branded web presence could
+look like. Built with Next.js 16 / React 19 / Tailwind CSS v4 /
+Framer Motion v12.
+
+Brand palette:
+  Sage green   #5B7A6B (primary)
+  Warm stone   #F6F4EF (background)
+  Charcoal     #23302B (text)
+  Brass        #B0894F (accent)
+
+Typography:
+  English display — Playfair Display (serif)
+  English body    — Inter
+  Arabic display  — Reem Kufi
+  Arabic body     — Noto Sans Arabic
+
+Features:
+  - Bilingual EN/AR with full RTL support
+  - Video hero background
+  - Count-up statistics
+  - Service cards with procedure videos
+  - Before/After drag slider
+  - Doctor cards with photos
+  - AI-powered chat assistant (FAQ-based, client-side)
+  - 3D tilt cards, magnetic buttons, cursor parallax
+  - Fully responsive (mobile + desktop)
+  - Deployed on Vercel
+
+================================================================
+FILE: package.json
+================================================================
+
+{
+  "name": "altheqa-pitch",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^1.20.0",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+
+================================================================
+FILE: app/layout.tsx
+================================================================
+
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Al Theka Medical Center | Luxury Aesthetic Clinic — Al Wakrah, Doha",
+  description:
+    "Al Theka Medical Center offers premium dermatology, injectables, laser treatments, and aesthetic medicine in Al Wakrah, Doha, Qatar.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className="h-full">
+      <body className="min-h-full">{children}</body>
+    </html>
+  );
+}
+
+================================================================
+FILE: app/globals.css
+================================================================
+
+@import "tailwindcss";
+
+button:not(:disabled), [role="button"], summary, label[for] { cursor: pointer; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img, video { display: block; max-width: 100%; }
+
+@keyframes gradShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+::selection { background: rgba(91,122,107,.22); color: #23302B; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #F6F4EF; }
+::-webkit-scrollbar-thumb { background: #C3D2C9; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #5B7A6B; }
+
+.lift-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 2px 5px rgba(35,48,43,.08),
+    0 22px 46px -18px rgba(35,48,43,.34);
+  transition: box-shadow .35s ease, border-color .3s ease;
+}
+.lift-card:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 6px 14px rgba(35,48,43,.10),
+    0 36px 66px -18px rgba(35,48,43,.46);
+}
+
+================================================================
+FILE: app/page.tsx
+================================================================
+
+'use client'
+
+import { useState, useRef, useCallback, useEffect, useId } from 'react'
+import {
+  motion, AnimatePresence,
+  useMotionValue, useSpring, useTransform,
+  useScroll, useReducedMotion, useInView, animate,
+} from 'framer-motion'
+import { Phone, MessageCircle, Star, MapPin, Clock, X, Play, ChevronRight, Send } from 'lucide-react'
+
+const WA_URL =
+  'https://wa.me/97444459000?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Al%20Theka%20Medical%20Center.'
+
+// ─── SERVICE SVG ICONS ────────────────────────────────────────────────────────
+const DermIcon = () => (
+  <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden>
+    <ellipse cx="26" cy="20" rx="11" ry="14" stroke="#5B7A6B" strokeWidth="1.5" />
+    <path d="M20 26 Q26 31 32 26" stroke="#5B7A6B" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+    <line x1="10" y1="40" x2="42" y2="40" stroke="#B0894F" strokeWidth="1"   strokeLinecap="round" opacity=".7" />
+    <line x1="7"  y1="45" x2="45" y2="45" stroke="#B0894F" strokeWidth="1"   strokeLinecap="round" opacity=".4" />
+  </svg>
+)
+const InjectIcon = () => (
+  <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden>
+    <path d="M22 8 L30 8 L30 10 L28 10 L27 34 Q27 38 26 40 Q25 38 25 34 L24 10 L22 10 Z"
+      stroke="#5B7A6B" strokeWidth="1.5" strokeLinejoin="round" fill="none" />
+    <rect x="22" y="5" width="8" height="4" rx="1" stroke="#5B7A6B" strokeWidth="1.5" fill="none" />
+    <path d="M26 40 Q23 44 26 47 Q29 44 26 40 Z" stroke="#B0894F" strokeWidth="1.2" fill="none" strokeLinejoin="round" />
+    <line x1="24.5" y1="22" x2="27.5" y2="22" stroke="#5B7A6B" strokeWidth="1" strokeLinecap="round" opacity=".5" />
+  </svg>
+)
+const LaserIcon = () => (
+  <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden>
+    <circle cx="26" cy="26" r="4" stroke="#5B7A6B" strokeWidth="1.5" />
+    <line x1="26" y1="4"  x2="26" y2="16" stroke="#5B7A6B" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="26" y1="36" x2="26" y2="48" stroke="#5B7A6B" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="4"  y1="26" x2="16" y2="26" stroke="#5B7A6B" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="36" y1="26" x2="48" y2="26" stroke="#5B7A6B" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="11" y1="11" x2="18" y2="18" stroke="#B0894F" strokeWidth="1" strokeLinecap="round" opacity=".7" />
+    <line x1="41" y1="11" x2="34" y2="18" stroke="#B0894F" strokeWidth="1" strokeLinecap="round" opacity=".7" />
+    <line x1="11" y1="41" x2="18" y2="34" stroke="#B0894F" strokeWidth="1" strokeLinecap="round" opacity=".7" />
+    <line x1="41" y1="41" x2="34" y2="34" stroke="#B0894F" strokeWidth="1" strokeLinecap="round" opacity=".7" />
+  </svg>
+)
+const SERVICE_ICONS = [DermIcon, InjectIcon, LaserIcon]
+
+// ─── BILINGUAL CONTENT ────────────────────────────────────────────────────────
+const content = {
+  en: {
+    dir: 'ltr' as const,
+    nav: { services: 'Services', results: 'Results', doctors: 'Doctors', contact: 'Contact', book: 'Book Now', toggle: 'العربية' },
+    hero: {
+      eyebrow: 'Al Theka Medical Center · Al Wakrah, Doha',
+      headline: 'Where trust\nbecomes beauty.',
+      sub: 'Aesthetic dermatology, advanced injectables, and transformative laser treatments — delivered by specialists you can trust.',
+      cta: 'Book on WhatsApp', phone: '4445 9000', reviews: '123 verified reviews', rating: '4.7',
+    },
+    stats: [
+      { value: 12,  suffix: '+',  decimals: 0, label: 'Years in Doha' },
+      { value: 15,  suffix: 'k+', decimals: 0, label: 'Clients Served' },
+      { value: 7,   suffix: '',   decimals: 0, label: 'Specialties' },
+      { value: 4.7, suffix: '★',  decimals: 1, label: 'Google Rating' },
+    ],
+    services: {
+      eyebrow: 'Our Services', headline: 'Treatments that\ndefine you.', watch: 'Watch procedure',
+      items: [
+        { title: 'Dermatology & Skin', desc: 'Medical-grade skin analysis and targeted treatment. Acne management, pigmentation correction, and professional resurfacing.', treatments: ['Skin Analysis','Acne Treatment','Chemical Peels','Dermapen'], video: '/videos/skincarefinal.mp4' },
+        { title: 'Injectables',        desc: 'Precision Botox, dermal fillers, and skin boosters administered by certified aesthetic physicians.',                          treatments: ['Botox','Dermal Fillers','GOURI Skin Booster','PDO Threads'],   video: '/videos/botoxfinal.mp4' },
+        { title: 'Laser & Light',      desc: 'Candela platform for hair removal, vascular therapy, pigment correction, and full skin rejuvenation.',                       treatments: ['Laser Hair Removal','Vascular Therapy','Skin Rejuvenation','Pigment Correction'], video: '/videos/laserfinal.mp4' },
+      ],
+    },
+    results: {
+      eyebrow: 'Results & Reviews', headline: 'Proof, not\npromises.', drag: 'Drag to compare', before: 'Before', after: 'After',
+      testimonial: { quote: 'I had a wonderful experience at Al Theka Medical Center! I tried the deep facial and laser treatments, and the results were amazing. My skin feels refreshed and glowing — highly recommended for anyone looking for quality skincare and top-notch service!', name: 'Verified Patient', tag: 'Deep Facial & Laser', stars: 5 },
+    },
+    doctors: {
+      eyebrow: 'Our Specialists', headline: 'Names you\ncan trust.',
+      items: [
+        { name: 'Dr. Aisha',     role: 'Dermatologist & Aesthetic Physician',                   note: 'Specialist from Türkiye', img: '/images/doctor-aisha.jpg', pos: '50% 20%' },
+        { name: 'Dr. Zaina',     role: 'Specialist in Advanced Skincare & Beauty Enhancement', note: '',                         img: '/images/doctor-zaina.jpg', pos: '50% 20%' },
+        { name: 'Dr. Ahmed',     role: 'General Practitioner',                                  note: '',                         img: '/images/doctor-ahmed.jpg', pos: '50% 8%' },
+      ],
+    },
+    footer: {
+      tagline: 'Luxury aesthetic and dermatology clinic in Al Wakrah, Doha, Qatar.',
+      about: 'About us',
+      aboutText: 'Al Theka Medical Center is a beacon of healing, equipped with state-of-the-art facilities and staffed by a team of highly skilled and dedicated healthcare professionals. Our commitment to excellence is evident in every aspect of our medical services, ensuring that you receive the highest standard of care.',
+      contactHead: 'Contact us',
+      address: '760 Al Wakrah, Doha, Qatar', phone: '+974 4445 9000', hours: '9 AM – 9 PM Daily',
+      cta: 'Book Your Appointment on WhatsApp', col: 'Our Services',
+      services: ['Dermatology & Skin','Injectables & Botox','Laser & Light','Slimming & Body','Hair Treatments'],
+      copy: '© 2026 Al Theka Medical Center. All rights reserved.',
+    },
+    chat: {
+      launch: 'Ask us anything',
+      title: 'Al Theka Assistant',
+      subtitle: 'Typically replies instantly',
+      greeting: "Hello! 👋 I'm the Al Theka assistant. Ask me about our treatments, doctors, hours or location.",
+      placeholder: 'Type your question…',
+      send: 'Send',
+      nudge: 'Questions? Ask me 👋',
+      suggestionsLabel: 'Popular questions',
+      suggestions: ['Do you offer Botox?', 'What treatments do you have?', 'Where are you located?', 'What are your opening hours?'],
+    },
+  },
+  ar: {
+    dir: 'rtl' as const,
+    nav: { services: 'الخدمات', results: 'النتائج', doctors: 'الأطباء', contact: 'تواصل', book: 'احجز الآن', toggle: 'English' },
+    hero: {
+      eyebrow: 'مجمع الثقة الطبي · الوكرة، الدوحة',
+      headline: 'حيث تصبح\nالثقة جمالاً.',
+      sub: 'طب الجلدية التجميلي، الحقن المتقدمة، وعلاجات الليزر التحويلية — بأيدي متخصصين موثوقين.',
+      cta: 'احجز عبر واتساب', phone: '٤٤٤٥ ٩٠٠٠', reviews: '١٢٣ تقييم موثّق', rating: '٤٫٧',
+    },
+    stats: [
+      { value: 12,  suffix: '+',  decimals: 0, label: 'سنة في الدوحة' },
+      { value: 15,  suffix: 'k+', decimals: 0, label: 'عميل راضٍ' },
+      { value: 7,   suffix: '',   decimals: 0, label: 'تخصصات طبية' },
+      { value: 4.7, suffix: '★',  decimals: 1, label: 'تقييم Google' },
+    ],
+    services: {
+      eyebrow: 'خدماتنا', headline: 'علاجات تُبرز\nشخصيتك.', watch: 'شاهد الإجراء',
+      items: [
+        { title: 'الجلدية والبشرة',   desc: 'تحليل وعلاج البشرة بمستوى طبي. إدارة حب الشباب، تصحيح التصبغات، والتقشير الاحترافي.', treatments: ['تحليل البشرة','علاج حب الشباب','تقشير كيميائي','ديرمابين'], video: '/videos/skincarefinal.mp4' },
+        { title: 'الحقن التجميلية',   desc: 'البوتوكس والحشوات ومعززات البشرة بدقة على يد أطباء تجميل معتمدين.',                     treatments: ['بوتوكس','حشوات الجلد','حقن GOURI','خيوط PDO'],            video: '/videos/botoxfinal.mp4' },
+        { title: 'الليزر والضوء',     desc: 'جهاز Candela لإزالة الشعر، الأوعية، التصبغات، وتجديد البشرة.',                          treatments: ['ليزر إزالة الشعر','علاج الأوعية','تجديد البشرة','تصحيح التصبغات'], video: '/videos/laserfinal.mp4' },
+      ],
+    },
+    results: {
+      eyebrow: 'النتائج والتقييمات', headline: 'إثبات لا\nوعود.', drag: 'اسحب للمقارنة', before: 'قبل', after: 'بعد',
+      testimonial: { quote: 'كانت لي تجربة رائعة في مجمع الثقة الطبي! جرّبت التنظيف العميق للبشرة وعلاجات الليزر، وكانت النتائج مذهلة. بشرتي تشعر بالانتعاش والإشراق — أنصح به بشدة لكل من يبحث عن عناية عالية الجودة وخدمة متميزة!', name: 'مريضة موثّقة', tag: 'تنظيف عميق وليزر', stars: 5 },
+    },
+    doctors: {
+      eyebrow: 'متخصصونا', headline: 'أسماء\nتثق بها.',
+      items: [
+        { name: 'د. عائشة',  role: 'طبيبة جلدية وأخصائية تجميل',              note: 'متخصصة من تركيا', img: '/images/doctor-aisha.jpg', pos: '50% 20%' },
+        { name: 'د. زينة',   role: 'أخصائية العناية المتقدمة بالبشرة وتجميلها', note: '',              img: '/images/doctor-zaina.jpg', pos: '50% 20%' },
+        { name: 'د. أحمد',   role: 'طبيب عام',                                  note: '',              img: '/images/doctor-ahmed.jpg', pos: '50% 8%' },
+      ],
+    },
+    footer: {
+      tagline: 'عيادة فاخرة للجلدية والتجميل في الوكرة، الدوحة، قطر.',
+      about: 'من نحن',
+      aboutText: 'مجمع الثقة الطبي منارة للشفاء، مجهز بأحدث المرافق ويعمل به فريق من المتخصصين في الرعاية الصحية على درجة عالية من المهارة والتفاني. التزامنا بالتميز واضح في كل جانب من جوانب خدماتنا الطبية، مما يضمن حصولك على أعلى مستوى من الرعاية.',
+      contactHead: 'تواصل معنا',
+      address: '٧٦٠ الوكرة، الدوحة، قطر', phone: '+٩٧٤ ٤٤٤٥ ٩٠٠٠', hours: '٩ صباحاً – ٩ مساءً يومياً',
+      cta: 'احجز موعدك عبر واتساب', col: 'خدماتنا',
+      services: ['الجلدية والبشرة','الحقن والبوتوكس','الليزر والضوء','التنحيف والجسم','علاجات الشعر'],
+      copy: '© ٢٠٢٦ مجمع الثقة الطبي. جميع الحقوق محفوظة.',
+    },
+    chat: {
+      launch: 'اسألنا أي شيء',
+      title: 'مساعد الثقة',
+      subtitle: 'يرد عادةً على الفور',
+      greeting: 'مرحباً! 👋 أنا مساعد مجمع الثقة. اسألني عن علاجاتنا، أطبائنا، ساعات العمل أو الموقع.',
+      placeholder: 'اكتب سؤالك…',
+      send: 'إرسال',
+      nudge: 'لديك سؤال؟ اسألني 👋',
+      suggestionsLabel: 'أسئلة شائعة',
+      suggestions: ['هل لديكم بوتوكس؟', 'ما هي خدماتكم؟', 'أين موقعكم؟', 'ما هي ساعات العمل؟'],
+    },
+  },
+}
+
+// [Chat knowledge base, components, and full page JSX omitted for brevity —
+//  full source at https://github.com/adnankhanilyas/altheka-medical-center/blob/main/app/page.tsx]
+
+// KEY DESIGN DECISIONS:
+// - Single 'use client' page (~1220 lines), no server components needed
+// - Bilingual state via lang useState, RTL via dir attribute
+// - All animations: Framer Motion (scroll-triggered, entrance, hover, parallax)
+// - Chat: fully client-side FAQ matcher — no API key required for demo
+// - Hero: video background with color-grade overlay to match brand palette
+// - Service cards: 3D tilt on hover, procedure video modal
+// - Before/After: custom drag slider component
+// - Doctor photos: object-cover with per-doctor objectPosition for correct crop
+// - Stats: CountUp component stores raw number, formats on render (fixes Arabic numeral bug on lang switch)
+// - Mobile: min-h-[78vh] hero (not 100vh) so content is immediately visible
+// - Chat nudge: hidden on mobile to avoid overlapping hero CTAs
+
+================================================================
+PUBLIC ASSETS
+================================================================
+
+/public/
+  images/
+    LOGO.png          — Al Theka logo (white, used in nav + footer)
+    before-after.jpg  — Before/after comparison photo
+    doctor-aisha.jpg  — Dr. Aisha photo
+    doctor-zaina.jpg  — Dr. Zaina photo
+    doctor-ahmed.jpg  — Dr. Ahmed photo
+  videos/
+    hero.mp4          — Hero background video (40MB)
+    skincarefinal.mp4 — Dermatology procedure video (15MB)
+    botoxfinal.mp4    — Injectables procedure video (19MB)
+    laserfinal.mp4    — Laser procedure video (10MB)
+
+================================================================
+QUESTIONS FOR GEMINI
+================================================================
+
+Please review this prototype and provide feedback on:
+
+1. DESIGN & UX
+   - Does the visual identity feel premium/luxury for a medical aesthetic clinic?
+   - Is the bilingual EN/AR implementation well-handled?
+   - Any layout or UX improvements you'd suggest?
+
+2. CODE QUALITY
+   - Is the single-file architecture appropriate for this scale?
+   - Any React/Next.js patterns that could be improved?
+   - Performance concerns?
+
+3. MOBILE EXPERIENCE
+   - Based on the code, any mobile UX gaps?
+
+4. CONTENT & COPY
+   - Does the English and Arabic copy feel professional?
+   - Any suggestions for the clinic's messaging?
+
+5. PITCH STRATEGY
+   - The site is a prototype to pitch to Al Mahmoud Medical Group for
+     Al Theka clinic. What would make it more convincing to a medical
+     group's decision-makers?
+
+================================================================

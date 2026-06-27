@@ -9,7 +9,7 @@ import {
 import { Phone, MessageCircle, Star, MapPin, Clock, X, Play, ChevronRight, Send } from 'lucide-react'
 
 const WA_URL =
-  'https://wa.me/97444459000?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Al%20Theka%20Medical%20Center.'
+  'https://wa.me/97466222815?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Verdi%20Clinic%20Medical%20Center.'
 
 // ─── SERVICE SVG ICONS ────────────────────────────────────────────────────────
 const DermIcon = () => (
@@ -42,7 +42,14 @@ const LaserIcon = () => (
     <line x1="41" y1="41" x2="34" y2="34" stroke="#B0894F" strokeWidth="1" strokeLinecap="round" opacity=".7" />
   </svg>
 )
-const SERVICE_ICONS = [DermIcon, InjectIcon, LaserIcon]
+const DentalIcon = () => (
+  <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden>
+    <path d="M17 11 Q21 7.5 26 10 Q31 7.5 35 11 Q40 15 38.5 24 Q37.5 31 35 39 Q33.5 44 31 44 Q28.5 44 28 38 Q27.5 33 26 33 Q24.5 33 24 38 Q23.5 44 21 44 Q18.5 44 17 39 Q14.5 31 13.5 24 Q12 15 17 11 Z"
+      stroke="#5B7A6B" strokeWidth="1.5" strokeLinejoin="round" fill="none" />
+    <path d="M21 17 Q26 14.5 31 17" stroke="#B0894F" strokeWidth="1" strokeLinecap="round" opacity=".6" />
+  </svg>
+)
+const SERVICE_ICONS = [DermIcon, InjectIcon, DentalIcon]
 
 // ─── BILINGUAL CONTENT ────────────────────────────────────────────────────────
 const content = {
@@ -50,52 +57,53 @@ const content = {
     dir: 'ltr' as const,
     nav: { services: 'Services', results: 'Results', doctors: 'Doctors', contact: 'Contact', book: 'Book Now', toggle: 'العربية' },
     hero: {
-      eyebrow: 'Al Theka Medical Center · Al Wakrah, Doha',
-      headline: 'Where trust\nbecomes beauty.',
-      sub: 'Aesthetic dermatology, advanced injectables, and transformative laser treatments — delivered by specialists you can trust.',
-      cta: 'Book on WhatsApp', phone: '4445 9000', reviews: '123 verified reviews', rating: '4.7',
+      eyebrow: 'Verdi Clinic Medical Center · Al Luqta & Al Messila, Doha',
+      headline: 'Everything\nyou can imagine\nis real.',
+      sub: 'Aesthetic dermatology, advanced injectables, dental aesthetics, and transformative treatments — delivered by specialists who make every vision real.',
+      cta: 'Book on WhatsApp', phone: '4444 1393', reviews: '200+ verified reviews', rating: '4.8',
     },
     stats: [
-      { value: 12,  suffix: '+',  decimals: 0, label: 'Years in Doha' },
-      { value: 15,  suffix: 'k+', decimals: 0, label: 'Clients Served' },
-      { value: 7,   suffix: '',   decimals: 0, label: 'Specialties' },
-      { value: 4.7, suffix: '★',  decimals: 1, label: 'Google Rating' },
+      { value: 8,   suffix: '+',  decimals: 0, label: 'Years in Doha' },
+      { value: 20,  suffix: 'k+', decimals: 0, label: 'Clients Served' },
+      { value: 5,   suffix: '',   decimals: 0, label: 'Specialties' },
+      { value: 4.8, suffix: '★',  decimals: 1, label: 'Google Rating' },
     ],
     services: {
       eyebrow: 'Our Services', headline: 'Treatments that\ndefine you.', watch: 'Watch procedure',
       items: [
-        { title: 'Dermatology & Skin', desc: 'Medical-grade skin analysis and targeted treatment. Acne management, pigmentation correction, and professional resurfacing.', treatments: ['Skin Analysis','Acne Treatment','Chemical Peels','Dermapen'], video: '/videos/skincarefinal.mp4' },
-        { title: 'Injectables',        desc: 'Precision Botox, dermal fillers, and skin boosters administered by certified aesthetic physicians.',                          treatments: ['Botox','Dermal Fillers','GOURI Skin Booster','PDO Threads'],   video: '/videos/botoxfinal.mp4' },
-        { title: 'Laser & Light',      desc: 'Candela platform for hair removal, vascular therapy, pigment correction, and full skin rejuvenation.',                       treatments: ['Laser Hair Removal','Vascular Therapy','Skin Rejuvenation','Pigment Correction'], video: '/videos/laserfinal.mp4' },
+        { title: 'Dermatology & Skin', desc: 'Medical-grade skin analysis and targeted treatment. Acne management, pigmentation correction, professional resurfacing, and skin booster therapies.', treatments: ['Skin Analysis','Acne Treatment','Chemical Peels','Dermapen'], video: '/videos/skincarefinal.mp4' },
+        { title: 'Aesthetics & Injectables', desc: 'Precision Botox, dermal fillers, Madero therapy, and non-surgical face lifting — administered by certified aesthetic physicians for natural, refined results.', treatments: ['Botox','Dermal Fillers','Madero Therapy','PDO Threads'], video: '/videos/botoxfinal.mp4' },
+        { title: 'Dental Aesthetics', desc: 'Smile design, laser tooth whitening, and dental cosmetic treatments that complete your transformation with confidence.', treatments: ['Laser Whitening','Smile Design','Permanent Makeup','Teeth Polishing'], video: '/videos/laserfinal.mp4' },
       ],
     },
     results: {
       eyebrow: 'Results & Reviews', headline: 'Proof, not\npromises.', drag: 'Drag to compare', before: 'Before', after: 'After',
-      testimonial: { quote: 'I had a wonderful experience at Al Theka Medical Center! I tried the deep facial and laser treatments, and the results were amazing. My skin feels refreshed and glowing — highly recommended for anyone looking for quality skincare and top-notch service!', name: 'Verified Patient', tag: 'Deep Facial & Laser', stars: 5 },
+      testimonial: { quote: 'I had an incredible experience at Verdi Clinic! The skin treatments and aesthetic procedures were top-tier — the team is professional, caring, and the results speak for themselves. My skin has never looked better. Highly recommended for anyone who wants real, visible results!', name: 'Verified Patient', tag: 'Skin Treatment & Aesthetics', stars: 5 },
     },
     doctors: {
       eyebrow: 'Our Specialists', headline: 'Names you\ncan trust.',
       items: [
-        { name: 'Dr. Aisha',     role: 'Dermatologist & Aesthetic Physician',                   note: 'Specialist from Türkiye', img: '/images/doctor-aisha.jpg', pos: '50% 20%' },
-        { name: 'Dr. Zaina',     role: 'Specialist in Advanced Skincare & Beauty Enhancement', note: '',                         img: '/images/doctor-zaina.jpg', pos: '50% 20%' },
-        { name: 'Dr. Ahmed', role: 'General Practitioner',                                 note: '',                         img: '/images/doctor-ahmed.jpg', pos: '50% 8%' },
+        { name: 'Dr. Aisha', role: 'Dermatologist & Aesthetic Physician',                   note: '', img: '/images/doctor-aisha.jpg', pos: '50% 20%' },
+        { name: 'Dr. Zaina',     role: 'Specialist in Advanced Skincare & Beauty Enhancement', note: '',                       img: '/images/doctor-zaina.jpg', pos: '50% 20%' },
+        { name: 'Dr. Ahmed',     role: 'General Practitioner',                                 note: '',                       img: '/images/doctor-ahmed.jpg', pos: '50% 8%' },
       ],
     },
     footer: {
-      tagline: 'Luxury aesthetic and dermatology clinic in Al Wakrah, Doha, Qatar.',
+      tagline: 'Luxury aesthetic, dermatology & dental clinic in Al Messila, Doha, Qatar.',
       about: 'About us',
-      aboutText: 'Al Theka Medical Center is a beacon of healing, equipped with state-of-the-art facilities and staffed by a team of highly skilled and dedicated healthcare professionals. Our commitment to excellence is evident in every aspect of our medical services, ensuring that you receive the highest standard of care.',
+      aboutText: 'Verdi Clinic Medical Center is a premium multi-specialty aesthetic destination in Doha, where every treatment is crafted to turn your vision into reality. Our team of certified specialists delivers dermatology, aesthetic medicine, and dental care to the highest international standards.',
       contactHead: 'Contact us',
-      address: '760 Al Wakrah, Doha, Qatar', phone: '+974 4445 9000', hours: '9 AM – 9 PM Daily',
+      address: 'Al Luqta Branch & Al Messila Branch\nDoha, Qatar', phone: '+974 4444 1393', hours: '9 AM – 9 PM Daily',
       cta: 'Book Your Appointment on WhatsApp', col: 'Our Services',
-      services: ['Dermatology & Skin','Injectables & Botox','Laser & Light','Slimming & Body','Hair Treatments'],
-      copy: '© 2026 Al Theka Medical Center. All rights reserved.',
+      services: ['Dermatology & Skin','Aesthetics & Injectables','Dental Aesthetics','Permanent Makeup','Body Treatments'],
+      copy: '© 2026 Verdi Clinic.',
+      findUs: 'Find us', branchA: 'Al Luqta Branch', branchB: 'Al Messila Branch',
     },
     chat: {
       launch: 'Ask us anything',
-      title: 'Al Theka Assistant',
+      title: 'Verdi Clinic Assistant',
       subtitle: 'Typically replies instantly',
-      greeting: "Hello! 👋 I'm the Al Theka assistant. Ask me about our treatments, doctors, hours or location.",
+      greeting: "Hello! 👋 I'm the Verdi Clinic assistant. Ask me about our treatments, doctors, hours or location.",
       placeholder: 'Type your question…',
       send: 'Send',
       nudge: 'Questions? Ask me 👋',
@@ -105,59 +113,60 @@ const content = {
   },
   ar: {
     dir: 'rtl' as const,
-    nav: { services: 'الخدمات', results: 'النتائج', doctors: 'الأطباء', contact: 'تواصل', book: 'احجز الآن', toggle: 'English' },
+    nav: { services: 'الخدمات', results: 'النتائج', doctors: 'الأطباء', contact: 'التواصل', book: 'احجز الآن', toggle: 'English' },
     hero: {
-      eyebrow: 'مجمع الثقة الطبي · الوكرة، الدوحة',
-      headline: 'حيث تصبح\nالثقة جمالاً.',
-      sub: 'طب الجلدية التجميلي، الحقن المتقدمة، وعلاجات الليزر التحويلية — بأيدي متخصصين موثوقين.',
-      cta: 'احجز عبر واتساب', phone: '٤٤٤٥ ٩٠٠٠', reviews: '١٢٣ تقييم موثّق', rating: '٤٫٧',
+      eyebrow: 'مركز فيردي الطبي · اللقطة والمسيلة، الدوحة',
+      headline: 'كل ما تتخيّلينه\nهو حقيقة.',
+      sub: 'طب جلدي تجميلي، حقن متطورة، جماليات أسنان، وعلاجات متحوّلة — بأيدي متخصصين يجعلون رؤيتك واقعاً.',
+      cta: 'احجز عبر واتساب', phone: '٤٤٤٤ ١٣٩٣', reviews: '٢٠٠+ تقييم موثّق', rating: '٤٫٨',
     },
     stats: [
-      { value: 12,  suffix: '+',  decimals: 0, label: 'سنة في الدوحة' },
-      { value: 15,  suffix: 'k+', decimals: 0, label: 'عميل راضٍ' },
-      { value: 7,   suffix: '',   decimals: 0, label: 'تخصصات طبية' },
-      { value: 4.7, suffix: '★',  decimals: 1, label: 'تقييم Google' },
+      { value: 8,   suffix: '+',  decimals: 0, label: 'سنة في الدوحة' },
+      { value: 20,  suffix: 'k+', decimals: 0, label: 'عميل تمت خدمتهم' },
+      { value: 5,   suffix: '',   decimals: 0, label: 'تخصص طبي' },
+      { value: 4.8, suffix: '★',  decimals: 1, label: 'تقييم جوجل' },
     ],
     services: {
-      eyebrow: 'خدماتنا', headline: 'علاجات تُبرز\nشخصيتك.', watch: 'شاهد الإجراء',
+      eyebrow: 'خدماتنا', headline: 'علاجات تُعرِّفكِ\nمن أنتِ.', watch: 'شاهد الإجراء',
       items: [
-        { title: 'الجلدية والبشرة',   desc: 'تحليل وعلاج البشرة بمستوى طبي. إدارة حب الشباب، تصحيح التصبغات، والتقشير الاحترافي.', treatments: ['تحليل البشرة','علاج حب الشباب','تقشير كيميائي','ديرمابين'],                 video: '/videos/skincarefinal.mp4' },
-        { title: 'الحقن التجميلية',   desc: 'البوتوكس والحشوات ومعززات البشرة بدقة على يد أطباء تجميل معتمدين.',                     treatments: ['بوتوكس','حشوات الجلد','حقن GOURI','خيوط PDO'],                            video: '/videos/botoxfinal.mp4' },
-        { title: 'الليزر والضوء',     desc: 'جهاز Candela لإزالة الشعر، الأوعية، التصبغات، وتجديد البشرة.',                          treatments: ['ليزر إزالة الشعر','علاج الأوعية','تجديد البشرة','تصحيح التصبغات'],      video: '/videos/laserfinal.mp4' },
+        { title: 'الجلدية والبشرة',   desc: 'تحليل طبي متعمق للبشرة وعلاج موجّه. إدارة حب الشباب، تصحيح التصبغات، تجديد احترافي، وعلاجات معززات البشرة.', treatments: ['تحليل البشرة','علاج حب الشباب','تقشير كيميائي','ديرماپن'],     video: '/videos/skincarefinal.mp4' },
+        { title: 'الجماليات والحقن',   desc: 'بوتكس دقيق، فيلرات جلدية، ماديرو ثيرابي، ورفع الوجه بدون جراحة — بأيدي أطباء تجميليين معتمدين لنتائج طبيعية ومتناسقة.', treatments: ['بوتوكس','فيلر جلدي','ماديرو ثيرابي','خيوط PDO'], video: '/videos/botoxfinal.mp4' },
+        { title: 'جماليات الأسنان',    desc: 'تصميم الابتسامة وتبييض الأسنان بالليزر وعلاجات تجميل الأسنان التي تُكمل تحوّلكِ بثقة وأناقة.', treatments: ['تبييض بالليزر','تصميم الابتسامة','مكياج دائم','تلميع الأسنان'],           video: '/videos/laserfinal.mp4' },
       ],
     },
     results: {
-      eyebrow: 'النتائج والتقييمات', headline: 'إثبات لا\nوعود.', drag: 'اسحب للمقارنة', before: 'قبل', after: 'بعد',
-      testimonial: { quote: 'كانت لي تجربة رائعة في مجمع الثقة الطبي! جرّبت التنظيف العميق للبشرة وعلاجات الليزر، وكانت النتائج مذهلة. بشرتي تشعر بالانتعاش والإشراق — أنصح به بشدة لكل من يبحث عن عناية عالية الجودة وخدمة متميزة!', name: 'مريضة موثّقة', tag: 'تنظيف عميق وليزر', stars: 5 },
+      eyebrow: 'النتائج والمراجعات', headline: 'دليل،\nلا وعود.', drag: 'اسحب للمقارنة', before: 'قبل', after: 'بعد',
+      testimonial: { quote: 'تجربتي في مركز فيردي كانت استثنائية! العلاجات الجلدية والإجراءات التجميلية كانت على أعلى مستوى — الفريق محترف ومهتم والنتائج تتحدث عن نفسها. بشرتي لم تبدُ هكذا من قبل. أنصح به بشدة لكل من يريد نتائج حقيقية ومرئية!', name: 'مريضة موثّقة', tag: 'علاج البشرة والجماليات', stars: 5 },
     },
     doctors: {
       eyebrow: 'متخصصونا', headline: 'أسماء\nتثق بها.',
       items: [
-        { name: 'د. عائشة',     role: 'طبيبة جلدية وأخصائية تجميل',              note: 'متخصصة من تركيا', img: '/images/doctor-aisha.jpg', pos: '50% 20%' },
-        { name: 'د. زينة',    role: 'أخصائية العناية المتقدمة بالبشرة وتجميلها', note: '',                img: '/images/doctor-zaina.jpg', pos: '50% 20%' },
-        { name: 'د. أحمد', role: 'طبيب عام',                                 note: '',                img: '/images/doctor-ahmed.jpg', pos: '50% 8%' },
+        { name: 'د. عائشة',   role: 'طبيبة أمراض جلدية وطب تجميلي',                 note: '', img: '/images/doctor-aisha.jpg', pos: '50% 20%' },
+        { name: 'د. زينة',    role: 'متخصصة في العناية المتقدمة بالبشرة وتحسين الجمال', note: '',              img: '/images/doctor-zaina.jpg', pos: '50% 20%' },
+        { name: 'د. أحمد', role: 'طبيب عام',                                       note: '',              img: '/images/doctor-ahmed.jpg', pos: '50% 8%' },
       ],
     },
     footer: {
-      tagline: 'عيادة فاخرة للجلدية والتجميل في الوكرة، الدوحة، قطر.',
+      tagline: 'عيادة فاخرة للجماليات والجلدية والأسنان في المسيلة، الدوحة، قطر.',
       about: 'من نحن',
-      aboutText: 'مجمع الثقة الطبي منارة للشفاء، مجهز بأحدث المرافق ويعمل به فريق من المتخصصين في الرعاية الصحية على درجة عالية من المهارة والتفاني. التزامنا بالتميز واضح في كل جانب من جوانب خدماتنا الطبية، مما يضمن حصولك على أعلى مستوى من الرعاية.',
+      aboutText: 'مركز فيردي الطبي وجهة جمالية متعددة التخصصات في الدوحة، حيث يُصمَّم كل علاج ليحوّل رؤيتكِ إلى واقع. يقدم فريقنا من المتخصصين المعتمدين خدمات الجلدية، الطب التجميلي، وطب الأسنان وفق أعلى المعايير الدولية.',
       contactHead: 'تواصل معنا',
-      address: '٧٦٠ الوكرة، الدوحة، قطر', phone: '+٩٧٤ ٤٤٤٥ ٩٠٠٠', hours: '٩ صباحاً – ٩ مساءً يومياً',
+      address: 'فرع اللقطة وفرع المسيلة\nالدوحة، قطر', phone: '+٩٧٤ ٤٤٤٤ ١٣٩٣', hours: 'يومياً ٩ ص – ٩ م',
       cta: 'احجز موعدك عبر واتساب', col: 'خدماتنا',
-      services: ['الجلدية والبشرة','الحقن والبوتوكس','الليزر والضوء','التنحيف والجسم','علاجات الشعر'],
-      copy: '© ٢٠٢٦ مجمع الثقة الطبي. جميع الحقوق محفوظة.',
+      services: ['الجلدية والبشرة','الجماليات والحقن','جماليات الأسنان','مكياج دائم','علاجات الجسم'],
+      copy: '© ٢٠٢٦ مركز فيردي.',
+      findUs: 'موقعنا', branchA: 'فرع اللقطة', branchB: 'فرع المسيلة',
     },
     chat: {
       launch: 'اسألنا أي شيء',
-      title: 'مساعد الثقة',
-      subtitle: 'يرد عادةً على الفور',
-      greeting: 'مرحباً! 👋 أنا مساعد مجمع الثقة. اسألني عن علاجاتنا، أطبائنا، ساعات العمل أو الموقع.',
+      title: 'مساعد فيردي',
+      subtitle: 'يرد فوراً عادةً',
+      greeting: 'مرحباً! 👋 أنا مساعد مركز فيردي. اسألني عن علاجاتنا، أطبائنا، مواعيد العمل أو الموقع.',
       placeholder: 'اكتب سؤالك…',
       send: 'إرسال',
-      nudge: 'لديك سؤال؟ اسألني 👋',
+      nudge: 'لديك أسئلة؟ اسألني 👋',
       suggestionsLabel: 'أسئلة شائعة',
-      suggestions: ['هل لديكم بوتوكس؟', 'ما هي خدماتكم؟', 'أين موقعكم؟', 'ما هي ساعات العمل؟'],
+      suggestions: ['هل تقدمون بوتوكس؟', 'ما هي علاجاتكم؟', 'أين أنتم؟', 'ما هي أوقات عملكم؟'],
     },
   },
 }
@@ -169,8 +178,8 @@ const content = {
 // service answer ends with the contact line, per the brief.
 // (The production build swaps this matcher for the Claude API.)
 const CHAT_CONTACT = {
-  en: 'For details tailored to you, just contact us on 4445 9000 or on WhatsApp.',
-  ar: 'للحصول على تفاصيل مخصّصة لك، تواصل معنا على ٤٤٤٥ ٩٠٠٠ أو عبر واتساب.',
+  en: 'For details tailored to you, just contact us on 4444 1393 or on WhatsApp.',
+  ar: 'للحصول على تفاصيل مخصّصة لك، تواصل معنا على ٤٤٤٤ ١٣٩٣ أو عبر واتساب.',
 }
 type ChatIntent = { kw: string[]; en: string; ar: string }
 const CHAT_INTENTS: ChatIntent[] = [
@@ -201,24 +210,26 @@ const CHAT_INTENTS: ChatIntent[] = [
   { kw: ['skin', 'dermat', 'facial', 'pigment', 'peel', 'جلد', 'بشرة', 'تقشير', 'فيشل', 'تصبغ'],
     en: 'Yes — our dermatology team covers skin analysis, pigmentation correction, chemical peels and professional facials.',
     ar: 'نعم — يغطّي فريق الجلدية لدينا تحليل البشرة وتصحيح التصبغات والتقشير الكيميائي والعناية الاحترافية بالوجه.' },
-  { kw: ['price', 'cost', 'how much', 'fee', 'سعر', 'تكلفة', 'كم', 'اسعار', 'أسعار'],
+  { kw: ['dental', 'teeth', 'tooth', 'whitening', 'smile', 'أسنان', 'تبييض', 'ابتسامة', 'ضرس'],
+    en: 'Yes — we offer dental aesthetic treatments including laser teeth whitening and smile design, performed by our dental aesthetics specialist.',
+    ar: 'نعم — نقدّم علاجات جماليات الأسنان بما فيها تبييض الأسنان بالليزر وتصميم الابتسامة على يد متخصصة جماليات الأسنان لدينا.' },  { kw: ['price', 'cost', 'how much', 'fee', 'سعر', 'تكلفة', 'كم', 'اسعار', 'أسعار'],
     en: 'Pricing depends on your personalised treatment plan, which we set during a consultation.',
     ar: 'تعتمد الأسعار على خطة العلاج المخصّصة لك، والتي نحدّدها خلال استشارة.' },
   { kw: ['hour', 'open', 'close', 'time', 'timing', 'when', 'ساعات', 'الدوام', 'مفتوح', 'وقت', 'متى'],
     en: 'We are open daily and close at 9 PM.',
     ar: 'نحن مفتوحون يومياً ونغلق الساعة ٩ مساءً.' },
   { kw: ['where', 'location', 'address', 'direction', 'map', 'اين', 'أين', 'موقع', 'عنوان', 'مكان'],
-    en: 'We are located in Al Wakrah, Doha, Qatar.',
-    ar: 'نقع في الوكرة، الدوحة، قطر.' },
-  { kw: ['doctor', 'specialist', 'physician', 'team', 'staff', 'aisha', 'ahmed', 'zaina', 'ozgul', 'طبيب', 'اطباء', 'أطباء', 'دكتور', 'اخصائي', 'أخصائي'],
-    en: 'Our team includes experienced dermatologists and aesthetic specialists, including doctors trained in Türkiye.',
-    ar: 'يضم فريقنا أطباء جلدية وأخصائيي تجميل ذوي خبرة، من بينهم أطباء تدرّبوا في تركيا.' },
+    en: 'We are located in Al Messila, Doha, Qatar.',
+    ar: 'نقع في المسيلة، الدوحة، قطر.' },
+  { kw: ['doctor', 'specialist', 'physician', 'team', 'staff', 'aisha', 'ahmed', 'zaina', 'dentist', 'طبيب', 'اطباء', 'أطباء', 'دكتور', 'اخصائي', 'أخصائي'],
+    en: 'Our team includes Dr. Aisha (Dermatologist & Aesthetic Physician), Dr. Zaina (Advanced Skincare Specialist), and Dr. Ahmed (General Practitioner).',
+    ar: 'يضم فريقنا د. عائشة (طبيبة جلدية وطب تجميلي)، د. زينة (أخصائية العناية المتقدمة بالبشرة)، ود. أحمد (طبيب عام).' },
   { kw: ['book', 'appointment', 'reserve', 'schedule', 'consult', 'visit', 'حجز', 'احجز', 'موعد', 'استشارة', 'زيارة'],
     en: "We'd love to welcome you — the easiest way to book is through WhatsApp or a quick call.",
     ar: 'يسعدنا استقبالك — أسهل طريقة للحجز عبر واتساب أو مكالمة سريعة.' },
   { kw: ['treatment', 'service', 'offer', 'procedure', 'options', 'what do you have', 'علاج', 'خدمة', 'خدمات', 'عندكم', 'تقدمون'],
-    en: 'We offer a full range of aesthetic and dermatology treatments — Botox and fillers, laser and skin rejuvenation, Dermapen, PDO threads, skin boosters, and slimming — all led by our specialist doctors.',
-    ar: 'نقدّم مجموعة كاملة من علاجات التجميل والجلدية — البوتوكس والفيلر، الليزر وتجديد البشرة، الديرمابين، خيوط PDO، معزّزات البشرة، والتنحيف — جميعها بإشراف أطبائنا المتخصصين.' },
+    en: 'We offer a full range of aesthetic treatments — Botox and fillers, dermatology, laser and skin rejuvenation, Dermapen, PDO threads, skin boosters, dental aesthetics (smile design & whitening), and permanent makeup — all led by our specialist doctors.',
+    ar: 'نقدّم مجموعة كاملة من علاجات التجميل والجلدية — البوتوكس والفيلر، الليزر وتجديد البشرة، الديرماپن، خيوط PDO، معزّزات البشرة، جماليات الأسنان (تصميم الابتسامة والتبييض)، والمكياج الدائم — جميعها بإشراف أطبائنا المتخصصين.' },
 ]
 // Conversational intents (greetings, small talk). Checked only after the service FAQ,
 // so a real question like "hi, do you do laser?" still gets the laser answer.
@@ -254,8 +265,8 @@ const CHAT_FOLLOWUPS = {
 // short "typing" pause, so the exchange feels human rather than canned.
 const CHAT_REPLY: Record<string, { en: string[]; ar: string[] }> = {
   greeting: {
-    en: ['Hi there! 👋 How are you today?', "I'm the Al Theka assistant 😊 How can I help — are you interested in any of our treatments?"],
-    ar: ['أهلاً! 👋 كيف حالك اليوم؟', 'أنا مساعد مجمع الثقة 😊 كيف يمكنني مساعدتك؟ هل تفكّر في أحد علاجاتنا؟'],
+    en: ['Hi there! 👋 How are you today?', "I'm the Verdi Clinic assistant 😊 How can I help — are you interested in any of our treatments?"],
+    ar: ['أهلاً! 👋 كيف حالك اليوم؟', 'أنا مساعد مركز فيردي 😊 كيف يمكنني مساعدتك؟ هل تفكّر في أحد علاجاتنا؟'],
   },
   howareyou: {
     en: ["I'm doing great, thank you for asking! 😊", 'How can I help you today?'],
@@ -274,8 +285,8 @@ const CHAT_REPLY: Record<string, { en: string[]; ar: string[] }> = {
     ar: ['العفو، يسعدنا ذلك! 😊'],
   },
   bye: {
-    en: ["Thank you for chatting with us! We'd love to welcome you at Al Theka Medical Center. Take care 💚"],
-    ar: ['شكراً لتواصلك معنا! يسعدنا استقبالك في مجمع الثقة الطبي. اعتنِ بنفسك 💚'],
+    en: ["Thank you for chatting with us! We'd love to welcome you at Verdi Clinic. Take care 💚"],
+    ar: ['شكراً لتواصلك معنا! يسعدنا استقبالك في مركز فيردي الطبي. اعتنِ بنفسك 💚'],
   },
   affirmGeneric: {
     en: ['Great! What would you like to know? You can ask about any of our treatments, our doctors, prices, hours or location. 😊'],
@@ -290,8 +301,8 @@ const CHAT_REPLY: Record<string, { en: string[]; ar: string[] }> = {
     ar: ['رائع! ماذا أيضاً تودّ أن تعرف؟ 😊'],
   },
   closing: {
-    en: ['Perfect 😊 You can always reach us on 4445 9000 or on WhatsApp. Have a lovely day! 💚'],
-    ar: ['ممتاز 😊 يمكنك دائماً التواصل معنا على ٤٤٤٥ ٩٠٠٠ أو عبر واتساب. نتمنى لك يوماً سعيداً! 💚'],
+    en: ['Perfect 😊 You can always reach us on 4444 1393 or on WhatsApp. Have a lovely day! 💚'],
+    ar: ['ممتاز 😊 يمكنك دائماً التواصل معنا على ٤٤٤٤ ١٣٩٣ أو عبر واتساب. نتمنى لك يوماً سعيداً! 💚'],
   },
   fallback: {
     en: ["I want to make sure I point you to the right thing 😊 You can ask me about our treatments (Botox, fillers, laser and more), our doctors, prices, opening hours or location."],
@@ -532,7 +543,7 @@ function ChatAssistant({ lang, rtl, displayFont }: { lang: 'en' | 'ar'; rtl: boo
 function HijabiDoctor({ className }: { className?: string }) {
   const id = useId()
   return (
-    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Al Theka assistant">
+    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Verdi Clinic assistant">
       <defs><clipPath id={id}><circle cx="32" cy="32" r="32" /></clipPath></defs>
       <g clipPath={`url(#${id})`}>
         <rect width="64" height="64" fill="#EDF2EF" />
@@ -901,11 +912,12 @@ export default function Home() {
         style={{ scaleX: scrollYProgress, transformOrigin: rtl ? 'right' : 'left' }} />
 
       {/* ── NAVBAR ── */}
-      <nav className={`fixed top-0 inset-x-0 z-40 flex items-center justify-between gap-6 px-6 md:px-12 border-b transition-all duration-300 ${scrolled ? 'py-2.5 border-[#E4DFD5] shadow-[0_6px_28px_-14px_rgba(35,48,43,.28)]' : 'py-4 border-[#E4DFD5]/50'}`}
+      <nav className={`fixed top-0 inset-x-0 z-40 px-6 md:px-16 border-b transition-all duration-300 ${scrolled ? 'py-0.5 border-[#E4DFD5] shadow-[0_6px_28px_-14px_rgba(35,48,43,.28)]' : 'py-1 border-[#E4DFD5]/50'}`}
         style={gradStyle('#F6F4EF, #F2EEE8, #EDF2EF, #F6F4EF', 24)}>
+        <div className="max-w-6xl mx-auto w-full flex items-center justify-between gap-6">
         <a href="#" className="shrink-0">
-          <img src="/images/LOGO.png" alt="مجمع الثقة الطبي — Al Theka Medical Center"
-            className={`w-auto transition-all duration-300 ${scrolled ? 'h-9' : 'h-11'}`} />
+          <img src="/images/verdi-logo.png" alt="Verdi Clinic Medical Center"
+            className={`w-auto transition-all duration-300 ${scrolled ? 'h-12' : 'h-16'}`} />
         </a>
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-[#4D5B54]">
           {(['services','results','doctors','contact'] as const).map(k => {
@@ -930,6 +942,7 @@ export default function Home() {
               <MessageCircle size={15} />{t.nav.book}
             </a>
           </Magnetic>
+        </div>
         </div>
       </nav>
 
@@ -959,16 +972,16 @@ export default function Home() {
           <div>
             <div className="hero-rise flex items-center gap-3 mb-7" style={{ animationDelay: '0.15s' }}>
               <div className="w-7 h-px bg-[#B0894F]" />
-              <span className={`font-semibold text-[#D4BC93] uppercase ${rtl ? 'text-xs tracking-[0.04em]' : 'text-[10px] md:text-xs tracking-[0.06em] md:tracking-[0.16em]'}`}>{t.hero.eyebrow}</span>
+              <span className={`font-semibold text-[#D4BC93] uppercase ${rtl ? 'text-sm tracking-[0.04em]' : 'text-[10px] md:text-xs tracking-[0.06em] md:tracking-[0.16em]'}`}>{t.hero.eyebrow}</span>
             </div>
             {/* Headline — CSS reveal on wrapper, cursor parallax on the inner h1 */}
             <div className="hero-rise" style={{ animationDelay: '0.28s' }}>
-              <h1 className="text-5xl md:text-[5.5rem] font-medium leading-[1.06] text-white mb-6 whitespace-pre-line will-change-transform"
+              <h1 className={`font-medium text-white mb-7 whitespace-pre-line will-change-transform ${rtl ? 'text-[3rem] md:text-[5.5rem] leading-[1.3]' : 'text-[2.6rem] md:text-[4.5rem] leading-[1.07] tracking-[-0.018em]'}`}
                 style={{ fontFamily: displayFont, transform: `translate(${px}px, ${py}px)`, transition: 'transform 0.4s cubic-bezier(.25,.46,.45,.94)' }}>
                 {t.hero.headline}
               </h1>
             </div>
-            <p className="hero-rise text-white/55 text-lg leading-relaxed mb-10 max-w-lg" style={{ animationDelay: '0.41s' }}>{t.hero.sub}</p>
+            <p className={`hero-rise text-white/55 mb-10 max-w-lg ${rtl ? 'text-xl leading-loose' : 'text-lg leading-relaxed'}`} style={{ animationDelay: '0.41s' }}>{t.hero.sub}</p>
             <div className="hero-rise flex flex-wrap items-center gap-4" style={{ animationDelay: '0.54s' }}>
               <Magnetic>
                 <a href={WA_URL} target="_blank" rel="noopener noreferrer"
@@ -977,7 +990,7 @@ export default function Home() {
                 </a>
               </Magnetic>
               <Magnetic>
-                <a href="tel:+97444459000"
+                <a href="tel:+97444441393"
                   className="flex items-center gap-2.5 border border-white/[0.14] hover:border-white/30 text-white/70 hover:text-white font-medium text-base px-8 py-4 rounded-full transition-all duration-200">
                   <Phone size={16} />{t.hero.phone}
                 </a>
@@ -997,7 +1010,7 @@ export default function Home() {
               <div className="text-sm text-white/45 mb-6">{t.hero.reviews}</div>
               <div className="border-t border-white/[0.08] pt-5 flex items-center gap-2.5">
                 <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center text-[9px] font-bold text-blue-600 shrink-0">G</span>
-                <span className="text-xs text-white/35 leading-snug">Google Reviews<br />Al Theka Medical Center</span>
+                <span className="text-xs text-white/35 leading-snug">Google Reviews<br />Verdi Clinic Medical Center</span>
               </div>
             </div>
           </div>
@@ -1160,7 +1173,7 @@ export default function Home() {
             {/* About us */}
             <div>
               <h3 className="text-xl md:text-2xl font-medium text-white mb-5" style={{ fontFamily: displayFont }}>{t.footer.about}</h3>
-              <img src="/images/LOGO.png" alt="مجمع الثقة الطبي — Al Theka Medical Center"
+              <img src="/images/verdi-logo.png" alt="Verdi Clinic Medical Center"
                 className="h-20 w-auto mb-5" />
               <p className="text-base text-white leading-relaxed max-w-xs">{t.footer.aboutText}</p>
             </div>
@@ -1168,7 +1181,7 @@ export default function Home() {
             <div>
               <h3 className="text-xl md:text-2xl font-medium text-white mb-5" style={{ fontFamily: displayFont }}>{t.footer.contactHead}</h3>
               <div className="space-y-3.5 text-base">
-                <div className="flex items-start gap-3 text-white"><MapPin size={17} className="text-[#B0894F] mt-1 shrink-0" />{t.footer.address}</div>
+                <div className="flex items-start gap-3 text-white whitespace-pre-line"><MapPin size={17} className="text-[#B0894F] mt-1 shrink-0" />{t.footer.address}</div>
                 <div className="flex items-center gap-3 text-white"><Phone  size={17} className="text-[#B0894F] shrink-0" />{t.footer.phone}</div>
                 <div className="flex items-center gap-3 text-white"><Clock  size={17} className="text-[#B0894F] shrink-0" />{t.footer.hours}</div>
               </div>
@@ -1185,6 +1198,34 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          {/* Find us — branch maps */}
+          <div className="py-10 border-t border-white/[0.06]">
+            <div className="flex items-center gap-3 mb-6">
+              <MapPin size={16} className="text-[#B0894F] shrink-0" />
+              <h3 className="text-sm font-semibold tracking-[0.12em] text-white/80 uppercase" style={rtl ? { letterSpacing: 0 } : undefined}>{t.footer.findUs}</h3>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {[
+                { label: t.footer.branchA, q: 'Verdi Clinic Medical Center Al Luqta Doha Qatar' },
+                { label: t.footer.branchB, q: 'Verdi Clinic Medical Center Al Messila Doha Qatar' },
+              ].map((b, i) => (
+                <div key={i} className="rounded-xl overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+                  <div className="flex items-center gap-2.5 px-4 py-3 border-b border-white/[0.06]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B0894F] shrink-0" />
+                    <span className="text-sm font-medium text-white/85">{b.label}</span>
+                  </div>
+                  <iframe
+                    title={b.label}
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(b.q)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+                    className="w-full h-44 md:h-52 block"
+                    style={{ border: 0, filter: 'invert(0.92) hue-rotate(180deg) saturate(0.6) brightness(0.95) contrast(0.92)' }}
+                    loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="text-center text-xs text-white/18 border-t border-white/[0.05] pt-6">{t.footer.copy}</div>
         </div>
       </footer>
